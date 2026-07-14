@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yahoo Finance Search</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>📈 <span class="accent">Yahoo Finance</span> Search</h1>
+    <p class="tagline">Powered by <code>yfinance</code> + FastAPI</p>
+  </header>
+
+  <main>
+    <section class="panel dashboard">
+      <div class="dashboard-head">
+        <h2>Market status</h2>
+        <div class="dashboard-controls">
+          <span id="dashboard-updated" class="muted-small">—</span>
+          <button id="dashboard-refresh" type="button" class="ghost-btn" aria-label="Refresh market data">↻ Refresh</button>
+        </div>
+      </div>
+      <div id="dashboard-status" class="status" role="status"></div>
+      <div id="breadth-panel" class="breadth-panel">
+        <div class="breadth-stat" data-key="breadth_50dma">
+          <div class="breadth-pct">—</div>
+          <div class="breadth-label">% above 50DMA</div>
+          <div class="breadth-tag">—</div>
+        </div>
+        <div class="breadth-stat" data-key="breadth_200dma">
+          <div class="breadth-pct">—</div>
+          <div class="breadth-label">% above 200DMA</div>
+          <div class="breadth-tag">—</div>
+        </div>
+        <div class="breadth-stat" data-key="ad_line_proxy">
+          <div class="breadth-pct">—</div>
+          <div class="breadth-label">A/D (today)</div>
+          <div class="breadth-tag">—</div>
+        </div>
+      </div>
+
+      <div class="block-head">
+        <span class="muted-small">Vol · Rates · Dollar · Commodities</span>
+      </div>
+      <div id="vol-rates-grid" class="vol-rates-grid"></div>
+
+      <div class="dashboard-summary">
+        <div id="regime-badge" class="regime-badge flat" hidden>
+          <span class="regime-dot"></span>
+          <span class="regime-label">—</span>
+          <span class="regime-hint">—</span>
+        </div>
+        <div class="dashboard-summary-meta">
+          <span class="muted-small">Indices</span>
+          <div id="market-grid" class="market-grid"></div>
+        </div>
+      </div>
+
+      <div class="sectors-block">
+        <div class="sectors-head">
+          <span class="muted-small">Sector heat-map</span>
+          <span class="muted-small sectors-legend">red ↘ · green ↗</span>
+        </div>
+        <div id="sectors-grid" class="sectors-grid"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <form id="quote-form">
+        <input
+          id="ticker"
+          name="ticker"
+          type="text"
+          placeholder="Enter a ticker (e.g. AAPL)"
+          autocomplete="off"
+          required
+        />
+        <select id="period">
+          <option value="1d">1D</option>
+          <option value="5d">5D</option>
+          <option value="1mo" selected>1M</option>
+          <option value="3mo">3M</option>
+          <option value="6mo">6M</option>
+          <option value="1y">1Y</option>
+          <option value="2y">2Y</option>
+          <option value="5y">5Y</option>
+          <option value="max">MAX</option>
+        </select>
+        <button type="submit">Look up</button>
+      </form>
+      <div id="status" class="status" role="status"></div>
+    </section>
+
+    <section id="quote-card" class="panel hidden">
+      <h2 id="quote-name">—</h2>
+      <div class="quote-row">
+        <span id="quote-price" class="price">—</span>
+        <span id="quote-change" class="change">—</span>
+      </div>
+      <dl id="quote-details" class="details"></dl>
+    </section>
+
+    <section id="chart-panel" class="panel hidden">
+      <h2>Historical price</h2>
+      <canvas id="price-chart" height="320"></canvas>
+    </section>
+
+    <section class="panel">
+      <h2>Compare tickers</h2>
+      <form id="compare-form">
+        <input
+          id="compare-input"
+          type="text"
+          placeholder="AAPL,MSFT,GOOGL"
+          autocomplete="off"
+          required
+        />
+        <button type="submit">Compare</button>
+      </form>
+      <div id="compare-status" class="status" role="status"></div>
+      <div id="compare-results" class="compare-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Not financial advice. Data via <code>yfinance</code>.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
